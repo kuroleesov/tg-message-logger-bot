@@ -53,7 +53,6 @@ class UsersMiddleware(BaseMiddleware):
         repo: Repo = data["repo"]
         user: User = data.get("event_from_user", None)
 
-        # aiogram exposes the business connection id via event_context, not as a top-level key
         business_connection_id = getattr(data.get("event_context"), "business_connection_id", None)
         if business_connection_id is not None:
             await _restore_connection(repo, data["bot"], business_connection_id)
